@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus to Career</title>
+  <style>
+    :root {
+      --bise-primary: #005BAC;
+      --bise-primary-dark: #0B4EA2;
+      --bise-primary-deep: #073a75;
+      --bise-accent: #F4B400;
+      --bise-accent-dark: #d99e00;
+      --bise-bg: #F8FAFC;
+      --bise-surface: #ffffff;
+      --bise-surface-2: #f1f5f9;
+      --bise-text: #0f172a;
+      --bise-text-muted: #5b6b7f;
+      --bise-border: #e2e8f0;
+      --bise-shadow-sm: 0 1px 2px rgba(15, 23, 42, .05), 0 1px 8px rgba(15, 23, 42, .04);
+      --bise-shadow: 0 4px 24px rgba(2, 32, 71, .08);
+      --bise-shadow-lg: 0 20px 60px -18px rgba(2, 32, 71, .25);
+      --bise-gradient: linear-gradient(135deg, #005BAC 0%, #0B4EA2 55%, #073a75 100%);
+      --bise-gradient-accent: linear-gradient(135deg, #F4B400, #ffce3d);
+      --bise-glass: rgba(255, 255, 255, .72);
+      --bise-glass-border: rgba(255, 255, 255, .35);
+      --bise-ticker-bg: #062c55;
+
+      --bs-blue: #0d6efd;
+      --bs-red: #dc3545;
+      --bs-orange: #fd7e14;
+      --bs-yellow: #ffc107;
+      --bs-green: #198754;
+      --bs-teal: #20c997;
+      --bs-cyan: #0dcaf0;
+      --bs-black: #000;
+      --bs-white: #fff;
+      --bs-gray: #6c757d;
+      --bs-gray-dark: #343a40;
+      --bs-gray-100: #f8f9fa;
+      --bs-gray-200: #e9ecef;
+      --bs-gray-300: #dee2e6;
+      --bs-gray-400: #ced4da;
+      --bs-gray-500: #adb5bd;
+      --bs-gray-700: #495057;
+      --bs-gray-900: #212529;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bise-text-muted);
+      padding: 24px;
+      margin: 0;
+    }
+
+    /* Navigation Bar (matches jobs.html) */
+    .navigation-bar {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 4rem);
+      z-index: 1000;
+      max-width: 1200px;
+      padding: 0.9rem 1.5rem;
+      background: var(--bise-bg);
+      border-radius: 20px;
+    }
+
+    .navigation-div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .website-name {
+      font-size: 1.5rem;
+      color: var(--bise-primary);
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .button {
+      text-decoration: none;
+      background: var(--bise-border);
+      color: var(--bise-text);
+      border: 1px solid var(--bise-text-muted);
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .button:hover {
+      background-color: var(--bise-text-muted);
+      color: var(--bise-bg);
+    }
+
+    .button:active {
+      background-color: var(--bise-primary);
+      color: var(--bise-bg);
+    }
+
+    .navbar-ul {
+      list-style: none;
+      padding: 10px;
+      margin: 0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+    }
+
+    /* Grid Layout */
+    #cards-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 70px auto 0;
+      align-items: start;
+    }
+
+    /* Program Card (no z-index so modal escapes above backdrop) */
+    .program-card {
+      position: relative;
+      background: var(--bise-border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--bise-text-muted);
+    }
+
+    .track-title {
+      margin: 0 0 6px 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--bise-primary);
+    }
+
+    .uni-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--bise-text);
+      margin-bottom: 10px;
+      line-height: 1.35;
+      min-height: 2.7em;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+    }
+
+    .meta-strip {
+      font-size: 0.8rem;
+      color: var(--bise-text);
+      background: var(--bise-bg);
+      border: 1px solid var(--bise-text-muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-strip strong {
+      color: var(--bise-primary);
+      font-weight: 600;
+    }
+
+    .meta-strip span:last-child {
+      font-weight: 700;
+    }
+
+    .meta-strip ul {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+      font-weight: 600;
+    }
+
+    /* Bottom Action Row */
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 12px;
+    }
+
+    .apply-btn {
+      flex: 1;
+      text-align: center;
+      background: var(--bise-bg);
+      color: var(--bise-text);
+      border: 1px solid var(--bise-text-muted);
+      text-decoration: none;
+      padding: 6px;
+      border-radius: 15px;
+      font-weight: 650;
+      font-size: 0.8rem;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    .apply-btn:hover {
+      background-color: var(--bise-text-muted);
+      color: var(--bise-bg);
+    }
+
+    /* Compact Toggle Button on Bottom Right */
+    .toggle-btn {
+      background: var(--bise-bg);
+      color: var(--bise-text);
+      border: 1px solid var(--bise-text-muted);
+      border-radius: 15px;
+      padding: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.5s ease, color 0.5s ease;
+      width: 120px;
+    }
+
+    .toggle-btn:hover {
+      background-color: var(--bise-text-muted);
+      color: var(--bise-bg);
+    }
+
+    .arrow {
+      font-size: 0.5rem;
+      display: inline-block;
+      transform: rotate(-90deg);
+      transition: transform 0.3s ease;
+    }
+
+    .toggle-btn[aria-expanded="true"] .arrow {
+      transform: rotate(90deg);
+    }
+
+    /* Dimmed Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 1500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Centered Modal Window */
+    .collapsible-details {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -45%) scale(0.95);
+      width: 90%;
+      max-width: 500px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bise-border);
+      border-radius: 16px;
+      border: 2px solid var(--bs-orange);
+      padding: 22px;
+      box-shadow: var(--bise-shadow-lg);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .collapsible-details.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--bise-text-muted);
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--bise-primary);
+      margin: 0 0 2px 0;
+    }
+
+    .modal-subtitle {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--bise-text);
+      margin: 0;
+    }
+
+    .close-modal-btn {
+      background: var(--bise-bg);
+      color: var(--bise-text);
+      border: 1px solid var(--bise-text-muted);
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .close-modal-btn:hover {
+      background: var(--bs-red);
+      color: white;
+      border-color: var(--bs-red);
+    }
+
+    .program-list-box {
+      background: var(--bise-bg);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .program-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--bise-text);
+      line-height: 1.65;
+    }
+
+    .program-list-heading {
+      list-style: none;
+      margin-left: -20px;
+      font-weight: 700;
+      color: var(--bise-primary);
+      margin-bottom: 6px;
+    }
+
+    .campuses {
+      background: var(--bise-bg);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--bise-text);
+      margin: 0;
+    }
+
+    .campuses strong {
+      color: var(--bise-primary);
+    }
+
+    /* Tablet and smaller screens */
+    @media (max-width: 1024px) {
+      #cards-container {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 88px;
+      }
+
+      .navigation-bar {
+        width: calc(100% - 2.5rem);
+        padding: 0.75rem 1.25rem;
+      }
+    }
+
+    /* Mobile screens */
+    @media (max-width: 768px) {
+      body {
+        padding: 16px;
+      }
+
+      .navigation-bar {
+        width: calc(100% - 2rem);
+        padding: 0.65rem 1rem;
+        border-radius: 16px;
+      }
+
+      .navigation-div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .website-name {
+        font-size: 1.2rem;
+      }
+
+      .navbar-ul {
+        width: 100%;
+        padding: 4px 0 0;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .button {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+      }
+
+      #cards-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 104px;
+      }
+
+      .program-card {
+        padding: 16px;
+      }
+
+      .uni-subtitle {
+        min-height: 0;
+      }
+
+      .card-actions {
+        margin-top: 8px;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navigation-bar">
+    <div class="navigation-div">
+      <div class="website-name">Campus to Career</div>
+      <ul class="navbar-ul">
+        <li><a href="index.html" class="button">Home</a></li>
+        <li><a href="jobs.html" class="button">Jobs</a></li>
+        <li><a href="admissions.html" class="button">Admissions</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Backdrop overlay for centered details modal -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="closeAllDetails()"></div>
+
+  <div id="cards-container"></div>
+
+  <script>
+    const programsData = [
+      {
+        title: "Fall Admissions 2026",
+        subtitle: "National University of Sciences & Technology",
+        metaLeft: "Last Date to Apply:",
+        metaRight: "December 20, 2026",
+        affiliatedHeading: "Affiliated Colleges:",
+        affiliatedColleges: ["College of E&ME", "Military College of Signals"],
+        programHeading: "Offered Programs:",
+        programs: ["BS Computer Science", "BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science","BS Computer Science", "BS Software Engineering", "BS Artificial Intelligence", "BS Data Science"],
+        campuses: "Islamabad, Rawalpindi",
+        buttonText: "View Advertisement",
+        buttonLink: "#"
+      },
+      {
+        title: "Undergraduate Intake",
+        subtitle: "COMSATS University",
+        metaLeft: "Last Date to Apply:",
+        metaRight: "December 28, 2026",
+        affiliatedHeading: "",
+        affiliatedColleges: [],
+        programHeading: "Offered Programs:",
+        programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
+        campuses: "Islamabad, Lahore, Wah",
+        buttonText: "View Advertisement",
+        buttonLink: "#"
+      },
+      {
+        title: "Undergraduate Intake",
+        subtitle: "COMSATS University",
+        metaLeft: "Last Date to Apply:",
+        metaRight: "December 28, 2026",
+        affiliatedHeading: "",
+        affiliatedColleges: [],
+        programHeading: "Offered Programs:",
+        programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
+        campuses: "Islamabad, Lahore, Wah",
+        buttonText: "View Advertisement",
+        buttonLink: "#"
+      },
+      {
+        title: "Undergraduate Intake",
+        subtitle: "COMSATS University",
+        metaLeft: "Last Date to Apply:",
+        metaRight: "December 28, 2026",
+        affiliatedHeading: "",
+        affiliatedColleges: [],
+        programHeading: "Offered Programs:",
+        programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
+        campuses: "Islamabad, Lahore, Wah",
+        buttonText: "View Advertisement",
+        buttonLink: "#"
+      },
+      {
+        title: "Undergraduate Intake",
+        subtitle: "COMSATS University",
+        metaLeft: "Last Date to Apply:",
+        metaRight: "December 28, 2026",
+        affiliatedHeading: "",
+        affiliatedColleges: [],
+        programHeading: "Offered Programs:",
+        programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
+        campuses: "Islamabad, Lahore, Wah",
+        buttonText: "View Advertisement",
+        buttonLink: "#"
+      },
+      {
+        title: "Undergraduate Intake",
+        subtitle: "COMSATS University",
+        metaLeft: "Last Date to Apply:",
+        metaRight: "December 28, 2026",
+        affiliatedHeading: "",
+        affiliatedColleges: [],
+        programHeading: "Offered Programs:",
+        programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
+        campuses: "Islamabad, Lahore, Wah",
+        buttonText: "View Advertisement",
+        buttonLink: "#"
+      },
+      {
+        title: "Undergraduate Intake",
+        subtitle: "COMSATS University",
+        metaLeft: "Last Date to Apply:",
+        metaRight: "December 28, 2026",
+        affiliatedHeading: "",
+        affiliatedColleges: [],
+        programHeading: "Offered Programs:",
+        programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
+        campuses: "Islamabad, Lahore, Wah",
+        buttonText: "View Advertisement",
+        buttonLink: "#"
+      },
+      {
+        title: "Spring Admissions 2027",
+        subtitle: "FAST NUCES",
+        metaLeft: "Last Date to Apply:",
+        metaRight: "January 10, 2027",
+        affiliatedHeading: "",
+        affiliatedColleges: [],
+        programHeading: "Offered Programs:",
+        programs: ["BS Cyber Security", "BS Computer Science", "BS FinTech"],
+        campuses: "Islamabad, Lahore, Karachi, Peshawar",
+        buttonText: "View Advertisement",
+        buttonLink: "#"
+      }
+    ];
+
+    const backdrop = document.getElementById("modal-backdrop");
+
+    function renderProgramCards(data) {
+      const container = document.getElementById("cards-container");
+
+      container.innerHTML = data.map((card) => {
+        const collegesHeadingText = card.affiliatedHeading !== undefined
+          ? card.affiliatedHeading
+          : "Affiliated Colleges:";
+
+        const collegesHTML = card.affiliatedColleges && card.affiliatedColleges.length > 0
+          ? `
+            <div class="meta-strip">
+              ${collegesHeadingText ? `<span><strong>${collegesHeadingText}</strong></span>` : ""}
+              <span style="width: 100%;">
+                <ul>
+                  ${card.affiliatedColleges.map(college => `<li>${college}</li>`).join("")}
+                </ul>
+              </span>
+            </div>
+          `
+          : "";
+
+        const headingHTML = card.programHeading
+          ? `<li class="program-list-heading">${card.programHeading}</li>`
+          : "";
+
+        const campusesHTML = card.campuses
+          ? `<p class="campuses"><strong>Campuses:</strong> ${card.campuses}</p>`
+          : "";
+
+        return `
+          <article class="program-card">
+            <div class="card-header">
+              <div class="track-row">
+                <h2 class="track-title">${card.title}</h2>
+              </div>
+              <div class="uni-subtitle">${card.subtitle}</div>
+              <div class="meta-strip">
+                <span><strong>${card.metaLeft}</strong></span>
+                <span>${card.metaRight}</span>
+              </div>
+            </div>
+
+            <!-- Centered Modal Details Window -->
+            <div class="collapsible-details">
+              <div class="modal-header">
+                <div>
+                  <h3 class="modal-title">${card.subtitle}</h3>
+                  <p class="modal-subtitle">${card.title}</p>
+                </div>
+                <button class="close-modal-btn" onclick="closeAllDetails()" aria-label="Close details">&#10005;</button>
+              </div>
+              ${collegesHTML}
+              <div class="program-list-box">
+                <ul class="program-list">
+                  ${headingHTML}
+                  ${card.programs.map(prog => `<li>${prog}</li>`).join("")}
+                </ul>
+              </div>
+              ${campusesHTML}
+            </div>
+
+            <!-- Bottom Action Buttons -->
+            <div class="card-footer card-actions">
+              <a href="${card.buttonLink}" target="_blank" rel="noopener noreferrer" class="apply-btn">
+                ${card.buttonText} <span>&#8599;</span>
+              </a>
+              <button class="toggle-btn" aria-expanded="false" onclick="toggleDetails(this)">
+                <span class="btn-text">Show Details</span>
+                <span class="arrow">▼</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function closeAllDetails() {
+      document.querySelectorAll(".program-card.is-open").forEach(openCard => {
+        openCard.classList.remove("is-open");
+        openCard.querySelector(".collapsible-details").classList.remove("open");
+        const otherBtn = openCard.querySelector(".toggle-btn");
+        otherBtn.setAttribute("aria-expanded", "false");
+        otherBtn.querySelector(".btn-text").textContent = "Show Details";
+      });
+      backdrop.classList.remove("active");
+    }
+
+    function toggleDetails(button) {
+      const isExpanded = button.getAttribute("aria-expanded") === "true";
+      const currentCard = button.closest(".program-card");
+      const details = currentCard.querySelector(".collapsible-details");
+      const btnText = button.querySelector(".btn-text");
+
+      closeAllDetails();
+
+      if (!isExpanded) {
+        button.setAttribute("aria-expanded", "true");
+        currentCard.classList.add("is-open");
+        details.classList.add("open");
+        btnText.textContent = "Hide Details";
+        backdrop.classList.add("active");
+      }
+    }
+
+    // Close modal when pressing the Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAllDetails();
+      }
+    });
+
+    renderProgramCards(programsData);
+  </script>
+</body>
+
+</html>
