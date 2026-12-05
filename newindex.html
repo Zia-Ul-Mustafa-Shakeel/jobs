@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus to Career</title>
+  <style>
+    :root {
+      --bise-primary: #005BAC;
+      --bise-primary-dark: #0B4EA2;
+      --bise-primary-deep: #073a75;
+      --bise-accent: #F4B400;
+      --bise-accent-dark: #d99e00;
+      --bise-bg: #F8FAFC;
+      --bise-surface: #ffffff;
+      --bise-surface-2: #f1f5f9;
+      --bise-text: #0f172a;
+      --bise-text-muted: #5b6b7f;
+      --bise-border: #e2e8f0;
+      --bise-shadow-sm: 0 1px 2px rgba(15, 23, 42, .05), 0 1px 8px rgba(15, 23, 42, .04);
+      --bise-shadow: 0 4px 24px rgba(2, 32, 71, .08);
+      --bise-shadow-lg: 0 20px 60px -18px rgba(2, 32, 71, .25);
+      --bise-gradient: linear-gradient(135deg, #005BAC 0%, #0B4EA2 55%, #073a75 100%);
+      --bise-gradient-accent: linear-gradient(135deg, #F4B400, #ffce3d);
+      --bise-glass: rgba(255, 255, 255, .72);
+      --bise-glass-border: rgba(255, 255, 255, .35);
+      --bise-ticker-bg: #062c55;
+
+      --bs-blue: #0d6efd;
+      --bs-red: #dc3545;
+      --bs-orange: #fd7e14;
+      --bs-yellow: #ffc107;
+      --bs-green: #198754;
+      --bs-teal: #20c997;
+      --bs-cyan: #0dcaf0;
+      --bs-black: #000;
+      --bs-white: #fff;
+      --bs-gray: #6c757d;
+      --bs-gray-dark: #343a40;
+      --bs-gray-100: #f8f9fa;
+      --bs-gray-200: #e9ecef;
+      --bs-gray-300: #dee2e6;
+      --bs-gray-400: #ced4da;
+      --bs-gray-500: #adb5bd;
+      --bs-gray-700: #495057;
+      --bs-gray-900: #212529;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bise-text-muted);
+      padding: 24px;
+      margin: 0;
+    }
+
+    /* Navigation Bar (matches jobs.html & admissions.html) */
+    .navigation-bar {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 4rem);
+      z-index: 1000;
+      max-width: 1200px;
+      padding: 0.9rem 1.5rem;
+      background: var(--bise-bg);
+      border-radius: 20px;
+    }
+
+    .navigation-div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .website-name {
+      font-size: 1.5rem;
+      color: var(--bise-primary);
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .button {
+      text-decoration: none;
+      background: var(--bise-border);
+      color: var(--bise-text);
+      border: 1px solid var(--bise-text-muted);
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .button:hover {
+      background-color: var(--bise-text-muted);
+      color: var(--bise-bg);
+    }
+
+    .button:active {
+      background-color: var(--bise-primary);
+      color: var(--bise-bg);
+    }
+
+    .navbar-ul {
+      list-style: none;
+      padding: 10px;
+      margin: 0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+    }
+
+    /* Main Content Wrapper */
+    .home-container {
+      max-width: 1200px;
+      margin: 70px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header Banner Card */
+    .header {
+      background: var(--bise-border);
+      color: var(--bise-primary);
+      border-radius: 16px;
+      padding: 15px 15px;
+      text-align: center;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.3px;
+    }
+
+    /* Welcome Card */
+    .welcome {
+      background: var(--bise-border);
+      color: var(--bise-text);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      font-weight: 500;
+      text-align: justify;
+    }
+
+    .welcome strong {
+      color: var(--bise-primary);
+      font-weight: 800;
+    }
+
+    /* Quick Navigation Actions inside Welcome Card */
+    .quick-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      text-decoration: none;
+      background: var(--bise-border);
+      color: var(--bise-text);
+      border: 1px solid var(--bise-text-muted);
+      border-radius: 15px;
+      padding: 10px 22px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--bise-text-muted);
+      color: var(--bise-bg);
+    }
+
+    /* Tablet and smaller screens */
+    @media (max-width: 1024px) {
+      .home-container {
+        margin-top: 88px;
+      }
+
+      .navigation-bar {
+        width: calc(100% - 2.5rem);
+        padding: 0.75rem 1.25rem;
+      }
+    }
+
+    /* Mobile screens */
+    @media (max-width: 768px) {
+      body {
+        padding: 16px;
+      }
+
+      .navigation-bar {
+        width: calc(100% - 2rem);
+        padding: 0.65rem 1rem;
+        border-radius: 16px;
+      }
+
+      .navigation-div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .website-name {
+        font-size: 1.2rem;
+      }
+
+      .navbar-ul {
+        width: 100%;
+        padding: 4px 0 0;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .button {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+      }
+
+      .home-container {
+        margin-top: 104px;
+        gap: 14px;
+      }
+
+      .header {
+        padding: 24px 20px;
+      }
+
+      .header p {
+        font-size: 1.25rem;
+      }
+
+      .welcome {
+        padding: 20px;
+        font-size: 0.95rem;
+      }
+
+      .quick-links {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .cta-btn {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navigation-bar">
+    <div class="navigation-div">
+      <div class="website-name">Campus to Career</div>
+      <ul class="navbar-ul">
+        <li><a href="newindex.html" class="button">Home</a></li>
+        <li><a href="newjobs.html" class="button">Jobs</a></li>
+        <li><a href="newadmissions.html" class="button">Admissions</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="home-container">
+    <div class="header">
+      <p>
+        Bridging the gap between campus life and your next big career move in Pakistan.
+      </p>
+    </div>
+
+    <div class="welcome">
+      Welcome to <strong>Campus to Career</strong>, your dedicated digital gateway connecting students, fresh graduates,
+      and seasoned professionals across Pakistan with timely academic and employment opportunities. Navigating the leap
+      from classroom to workplace can be overwhelming, which is why our platform is thoughtfully designed to simplify
+      every stage of your transition from education to the workforce. Instead of spending hours sifting through scattered
+      daily newspapers, fragmented government gazettes, and countless institutional portals, Campus to Career brings
+      together verified, up-to-date announcements on university admissions and career openings in one clean, intuitive,
+      and accessible space. By organizing critical details—such as eligibility requirements, application procedures, and
+      closing dates—into an easy-to-browse format, we help you stay ahead of important deadlines and focus on preparing
+      strong applications for your future.
+
+      <div class="quick-links">
+        <a href="newjobs.html" class="cta-btn">Browse Latest Jobs <span>&#8599;</span></a>
+        <a href="newadmissions.html" class="cta-btn">Explore Admissions <span>&#8599;</span></a>
+      </div>
+    </div>
+  </main>
+
+</body>
+
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Listings</title>
+  <style>
+    :root {
+      --bise-primary: #005BAC;
+      --bise-primary-dark: #0B4EA2;
+      --bise-primary-deep: #073a75;
+      --bise-accent: #F4B400;
+      --bise-accent-dark: #d99e00;
+      --bise-bg: #F8FAFC;
+      --bise-surface: #ffffff;
+      --bise-surface-2: #f1f5f9;
+      --bise-text: #0f172a;
+      --bise-text-muted: #5b6b7f;
+      --bise-border: #e2e8f0;
+      --bise-shadow-sm: 0 1px 2px rgba(15, 23, 42, .05), 0 1px 8px rgba(15, 23, 42, .04);
+      --bise-shadow: 0 4px 24px rgba(2, 32, 71, .08);
+      --bise-shadow-lg: 0 20px 60px -18px rgba(2, 32, 71, .25);
+      --bise-gradient: linear-gradient(135deg, #005BAC 0%, #0B4EA2 55%, #073a75 100%);
+      --bise-gradient-accent: linear-gradient(135deg, #F4B400, #ffce3d);
+      --bise-glass: rgba(255, 255, 255, .72);
+      --bise-glass-border: rgba(255, 255, 255, .35);
+      --bise-ticker-bg: #062c55;
+
+      --bs-blue: #0d6efd;
+      --bs-red: #dc3545;
+      --bs-orange: #fd7e14;
+      --bs-yellow: #ffc107;
+      --bs-green: #198754;
+      --bs-teal: #20c997;
+      --bs-cyan: #0dcaf0;
+      --bs-black: #000;
+      --bs-white: #fff;
+      --bs-gray: #6c757d;
+      --bs-gray-dark: #343a40;
+      --bs-gray-100: #f8f9fa;
+      --bs-gray-200: #e9ecef;
+      --bs-gray-300: #dee2e6;
+      --bs-gray-400: #ced4da;
+      --bs-gray-500: #adb5bd;
+      --bs-gray-700: #495057;
+      --bs-gray-900: #212529;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bise-text-muted);
+      padding: 24px;
+      margin: 0;
+    }
+
+    .navigation-bar {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 4rem);
+      z-index: 1000;
+      max-width: 1200px;
+      padding: 0.9rem 1.5rem;
+      background: var(--bise-bg);
+      border-radius: 20px;
+    }
+
+    .navigation-div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .website-name {
+      font-size: 1.5rem;
+      color: var(--bise-primary);
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .button {
+      text-decoration: none;
+      background: var(--bise-border);
+      color: var(--bise-text);
+      border: 1px solid var(--bise-text-muted);
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .button:hover {
+      background-color: var(--bise-text-muted);
+      color: var(--bise-bg);
+    }
+
+    .button:active {
+      background-color: var(--bise-primary);
+      color: var(--bise-bg);
+    }
+
+    .navbar-ul {
+      list-style: none;
+      padding: 10px;
+      margin: 0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+    }
+
+    #jobs-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 70px auto 0;
+      align-items: start;
+    }
+
+    /* REMOVED z-index: 1 so .collapsible-details is not trapped under the backdrop */
+    .card {
+      position: relative;
+      background: var(--bise-border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--bise-text-muted);
+    }
+
+    .row-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0px;
+    }
+
+    .row-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--bise-text-muted);
+      padding-bottom: 6px;
+    }
+
+    .row-item span:first-child {
+      font-weight: 500;
+      color: var(--bise-primary);
+      white-space: nowrap;
+      font-size: 0.8rem;
+    }
+
+    .row-item span:last-child {
+      color: var(--bise-text);
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .row-list>.row-item:nth-child(-n+2) {
+      align-content: center;
+    }
+
+    .row-list>.row-item:nth-child(-n+2)>span {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      line-height: 1.4;
+      height: 2.8em;
+      overflow: hidden;
+      align-content: center;
+    }
+
+    .collapsible-details .row-item span:first-child,
+    .collapsible-details .detail-item strong {
+      color: var(--bise-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .collapsible-details .row-item span:last-child,
+    .collapsible-details .detail-item {
+      color: var(--bise-text);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 12px;
+    }
+
+    .visit-btn {
+      flex: 1;
+      text-align: center;
+      background: var(--bise-bg);
+      color: var(--bise-text);
+      border: 1px solid var(--bise-text-muted);
+      text-decoration: none;
+      padding: 6px;
+      border-radius: 15px;
+      font-weight: 650;
+      font-size: 0.8rem;
+      transition: background-color 0.5s ease;
+    }
+
+    .visit-btn:hover {
+      background-color: var(--bise-text-muted);
+      color: var(--bise-bg);
+    }
+
+    .toggle-btn {
+      background: var(--bise-bg);
+      color: var(--bise-text);
+      border: 1px solid var(--bise-text-muted);
+      border-radius: 15px;
+      padding: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.5s ease;
+      width: 120px;
+    }
+
+    .toggle-btn:hover {
+      background-color: var(--bise-text-muted);
+      color: var(--bise-bg);
+    }
+
+    .arrow {
+      font-size: 0.5rem;
+      display: inline-block;
+      transform: rotate(-90deg);
+      transition: transform 0.3s ease;
+    }
+
+    .toggle-btn[aria-expanded="true"] .arrow {
+      transform: rotate(90deg);
+    }
+
+    /* Dimmed Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 1500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Centered Modal Window (sits cleanly above backdrop at z-index: 2000) */
+    .collapsible-details {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -45%) scale(0.95);
+      width: 90%;
+      max-width: 500px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bise-border);
+      border-radius: 16px;
+      border: 2px solid var(--bs-orange);
+      padding: 22px;
+      box-shadow: var(--bise-shadow-lg);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .collapsible-details.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--bise-text-muted);
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--bise-primary);
+      margin: 0;
+    }
+
+    .close-modal-btn {
+      background: var(--bise-bg);
+      color: var(--bise-text);
+      border: 1px solid var(--bise-text-muted);
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .close-modal-btn:hover {
+      background: var(--bs-red);
+      color: white;
+      border-color: var(--bs-red);
+    }
+
+    .collapsible-details .row-item {
+      grid-template-columns: 105px 1fr;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--bise-bg);
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 0;
+      font-size: 0.85rem;
+      color: var(--bise-text);
+    }
+
+    /* Tablet and smaller screens */
+    @media (max-width: 1024px) {
+      #jobs-container {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 88px;
+      }
+
+      .navigation-bar {
+        width: calc(100% - 2.5rem);
+        padding: 0.75rem 1.25rem;
+      }
+    }
+
+    /* Mobile screens */
+    @media (max-width: 768px) {
+      body {
+        padding: 16px;
+      }
+
+      .navigation-bar {
+        width: calc(100% - 2rem);
+        padding: 0.65rem 1rem;
+        border-radius: 16px;
+      }
+
+      .navigation-div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .website-name {
+        font-size: 1.2rem;
+      }
+
+      .navbar-ul {
+        width: 100%;
+        padding: 4px 0 0;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .button {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+      }
+
+      #jobs-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 104px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .row-list {
+        gap: 6px;
+      }
+
+      .row-item {
+        grid-template-columns: 80px 1fr;
+        gap: 8px;
+        padding-bottom: 4px;
+      }
+
+      .row-list>.row-item:nth-child(-n+2)>span {
+        height: auto;
+        min-height: 0;
+        line-height: 1.3;
+      }
+
+      .card-actions {
+        margin-top: 8px;
+        gap: 12px;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navigation-bar">
+    <div class="navigation-div">
+      <div class="website-name">Campus to Career</div>
+      <ul class="navbar-ul">
+        <li><a href="newindex.html" class="button">Home</a></li>
+        <li><a href="newjobs.html" class="button">Jobs</a></li>
+        <li><a href="newadmissions.html" class="button">Admissions</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Backdrop overlay for centered details modal -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="closeAllDetails()"></div>
+
+  <div id="jobs-container"></div>
+
+  <script>
+    const jobsData = [
+      {
+        organization: "Liaqat University of Health Sciences Jomshoro",
+        title: "Software Developer software developerso software developer",
+        requirements: "BSCS / BSSE (16 Years Education) BSCS / BSSE (16 Years Education) BSCS / BSSE (16 Years Education) BSCS / BSSE (16 Years Education) BSCS / BSSE (16 Years Education)",
+        deadline: "December 18, 2026",
+        location: "Islamabad",
+        vacancies: "04",
+        experience: "2 Years",
+        ageLimit: "30 Years",
+        link: "#"
+      },
+      {
+        organization: "Ministry of IT & Telecom",
+        title: "Software Developer",
+        requirements: "BSCS / BSSE (16 Years Education)",
+        deadline: "December 18, 2026",
+        location: "Islamabad",
+        vacancies: "04",
+        experience: "2 Years",
+        ageLimit: "30 Years",
+        link: "#"
+      },
+      {
+        organization: "Ministry of IT & Telecom",
+        title: "Software Developer",
+        requirements: "BSCS / BSSE (16 Years Education)",
+        deadline: "December 18, 2026",
+        location: "Islamabad",
+        vacancies: "04",
+        experience: "2 Years",
+        ageLimit: "30 Years",
+        link: "#"
+      },
+      {
+        organization: "Ministry of IT & Telecom",
+        title: "Software Developer",
+        requirements: "BSCS / BSSE (16 Years Education)",
+        deadline: "December 18, 2026",
+        location: "Islamabad",
+        vacancies: "04",
+        experience: "2 Years",
+        ageLimit: "30 Years",
+        link: "#"
+      },
+      {
+        organization: "Ministry of IT & Telecom",
+        title: "Software Developer",
+        requirements: "BSCS / BSSE (16 Years Education)",
+        deadline: "December 18, 2026",
+        location: "Islamabad",
+        vacancies: "04",
+        experience: "2 Years",
+        ageLimit: "30 Years",
+        link: "#"
+      },
+      {
+        organization: "Ministry of IT & Telecom",
+        title: "Software Developer",
+        requirements: "BSCS / BSSE (16 Years Education)",
+        deadline: "December 18, 2026",
+        location: "Islamabad",
+        vacancies: "04",
+        experience: "2 Years",
+        ageLimit: "30 Years",
+        link: "#"
+      },
+      {
+        organization: "Ministry of IT & Telecom",
+        title: ["Software Developer", "Software Developer", "Software Developer"],
+        requirements: "BSCS / BSSE (16 Years Education)",
+        deadline: "December 18, 2026",
+        location: "Islamabad",
+        vacancies: "04",
+        experience: "2 Years",
+        ageLimit: "30 Years",
+        link: "#"
+      },
+      {
+        organization: "Federal Public Service Commission",
+        title: "Assistant Director",
+        requirements: "Master's / BS (2nd Division)",
+        deadline: "December 24, 2026",
+        location: "All Pakistan",
+        vacancies: "12",
+        experience: "Nil",
+        ageLimit: "28 Years",
+        link: "#"
+      },
+      {
+        organization: "National Engineering Services",
+        title: "Civil Engineer",
+        requirements: "BSc Civil Engineering (PEC Registered)",
+        deadline: "January 05, 2027",
+        location: "Lahore, Islamabad",
+        vacancies: "06",
+        experience: "3 Years",
+        ageLimit: "35 Years",
+        link: "#"
+      }
+    ];
+
+    const container = document.getElementById("jobs-container");
+    const backdrop = document.getElementById("modal-backdrop");
+
+    container.innerHTML = jobsData.map(job => `
+      <div class="card">
+        <div class="row-list">
+          <div class="row-item"><span>Organization:</span>
+            <span>${job.organization}</span>
+          </div>
+          <div class="row-item"><span>Job Title:</span>
+            <span>${Array.isArray(job.title) ? job.title.join(", ") : job.title}</span>
+          </div>
+          <div class="row-item"><span>Deadline:</span>
+            <span>${job.deadline}</span>
+          </div>
+
+          <div class="collapsible-details">
+            <div class="modal-header">
+              <h3 class="modal-title">${job.organization}</h3>
+              <button class="close-modal-btn" onclick="closeAllDetails()" aria-label="Close details">&#10005;</button>
+            </div>
+            <div class="row-item"><span>Requirements:</span>
+              <span>${job.requirements}</span>
+            </div>
+            <div class="details-grid">
+              <div class="detail-item"><strong>Location:</strong><br>${job.location}</div>
+              <div class="detail-item"><strong>Vacancies:</strong><br>${job.vacancies || "----"}</div>
+              <div class="detail-item"><strong>Experience:</strong><br>${job.experience || "----"}</div>
+              <div class="detail-item"><strong>Age Limit:</strong><br>${job.ageLimit || "----"}</div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a href="${job.link}" class="visit-btn" target="_blank" rel="noopener noreferrer">
+              View Advertisement <span>&#8599;</span>
+            </a>
+            <button class="toggle-btn" aria-expanded="false" onclick="toggleDetails(this)">
+              <span class="btn-text">Show Details</span>
+              <span class="arrow">▼</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    function closeAllDetails() {
+      document.querySelectorAll(".card.is-open").forEach(openCard => {
+        openCard.classList.remove("is-open");
+        openCard.querySelector(".collapsible-details").classList.remove("open");
+        const otherBtn = openCard.querySelector(".toggle-btn");
+        otherBtn.setAttribute("aria-expanded", "false");
+        otherBtn.querySelector(".btn-text").textContent = "Show Details";
+      });
+      backdrop.classList.remove("active");
+    }
+
+    function toggleDetails(button) {
+      const isExpanded = button.getAttribute("aria-expanded") === "true";
+      const currentCard = button.closest(".card");
+      const details = currentCard.querySelector(".collapsible-details");
+      const btnText = button.querySelector(".btn-text");
+
+      closeAllDetails();
+
+      if (!isExpanded) {
+        button.setAttribute("aria-expanded", "true");
+        currentCard.classList.add("is-open");
+        details.classList.add("open");
+        btnText.textContent = "Hide Details";
+        backdrop.classList.add("active");
+      }
+    }
+
+    // Close modal when pressing the Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAllDetails();
+      }
+    });
+  </script>
+</body>
+
+</html>
