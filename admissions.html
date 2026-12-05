@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus to Career - Admissions</title>
+  <link rel="stylesheet" href="admissions.css">
+</head>
+
+<body>
+
+  <header class="sticky-top-wrapper">
+    <nav class="navigation-bar">
+      <div class="navigation-div">
+        <div class="website-name">Campus to Career</div>
+        <ul class="navbar-ul">
+          <li><a href="index.html" class="button">Home</a></li>
+          <li><a href="jobs.html" class="button">Jobs</a></li>
+
+          <!-- Dropdown only on Admissions since Admissions page is open -->
+          <li class="nav-dropdown">
+            <button type="button" class="button dropdown-toggle" aria-expanded="false">
+              Admissions <span class="dropdown-caret">&#9660;</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <button type="button" class="dropdown-item" onclick="openAdmissionsSearch()">
+                Search Admissions <span>&#128269;</span>
+              </button>
+            </div>
+          </li>
+
+          <li><a href="scholarships.html" class="button">Scholarships</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Admissions-Only Search Bar (4px gap below navbar) -->
+    <div id="search-container" class="search-container">
+      <div class="nav-search-bar">
+        <span class="search-input-icon" aria-hidden="true">&#128269;</span>
+        <input
+          type="text"
+          id="nav-search-input"
+          class="nav-search-input"
+          placeholder="Search admissions, universities, programs, campuses..."
+          autocomplete="off"
+        />
+        <kbd class="search-kbd-hint">/</kbd>
+        <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search text">&#10005;</button>
+      </div>
+      <span id="search-result-count" class="search-result-count">Showing all 8 admissions</span>
+      <button type="button" id="close-search-btn" class="close-search-btn" aria-label="Close search bar">&#10005; Close</button>
+    </div>
+  </header>
+
+  <div id="modal-backdrop" class="modal-backdrop" onclick="closeAllDetails()"></div>
+  <div id="cards-container"></div>
+
+  <script src="admissions.js"></script>
+</body>
+
+</html>
