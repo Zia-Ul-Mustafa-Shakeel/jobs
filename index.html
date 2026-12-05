@@ -60,18 +60,30 @@
       margin: 0;
     }
 
-    /* Navigation Bar (matches jobs.html & admissions.html) */
-    .navigation-bar {
+    /* Fixed Wrapper */
+    .sticky-top-wrapper {
       position: fixed;
       top: 0;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 4rem);
-      z-index: 1000;
       max-width: 1200px;
-      padding: 0.9rem 1.5rem;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 8px;
+      pointer-events: none;
+    }
+
+    /* Navigation Bar */
+    .navigation-bar {
+      pointer-events: auto;
+      width: 100%;
+      padding: 0.85rem 1.5rem;
       background: var(--bise-bg);
       border-radius: 20px;
+      box-shadow: var(--bise-shadow);
     }
 
     .navigation-div {
@@ -92,10 +104,15 @@
       background: var(--bise-border);
       color: var(--bise-text);
       border: 1px solid var(--bise-text-muted);
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
       border-radius: 12px;
       padding: 0.5rem 1rem;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.2s ease-in-out;
     }
 
@@ -104,24 +121,20 @@
       color: var(--bise-bg);
     }
 
-    .button:active {
-      background-color: var(--bise-primary);
-      color: var(--bise-bg);
-    }
-
     .navbar-ul {
       list-style: none;
-      padding: 10px;
+      padding: 6px 0;
       margin: 0;
       display: flex;
       justify-content: flex-end;
-      gap: 15px;
+      align-items: center;
+      gap: 12px;
     }
 
     /* Main Content Wrapper */
     .home-container {
       max-width: 1200px;
-      margin: 70px auto 0;
+      margin: 78px auto 0;
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -132,15 +145,16 @@
       background: var(--bise-border);
       color: var(--bise-primary);
       border-radius: 16px;
-      padding: 15px 15px;
+      padding: 18px 20px;
       text-align: center;
+      border: 1px solid var(--bise-text-muted);
     }
 
     .header p {
       margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.3;
       letter-spacing: 0.3px;
     }
 
@@ -148,11 +162,12 @@
     .welcome {
       background: var(--bise-border);
       color: var(--bise-text);
+      border: 1px solid var(--bise-text-muted);
       border-radius: 16px;
       padding: 28px 32px;
       margin: 0;
       font-size: 1rem;
-      line-height: 1.5;
+      line-height: 1.55;
       font-weight: 500;
       text-align: justify;
     }
@@ -172,7 +187,7 @@
 
     .cta-btn {
       text-decoration: none;
-      background: var(--bise-border);
+      background: var(--bise-bg);
       color: var(--bise-text);
       border: 1px solid var(--bise-text-muted);
       border-radius: 15px;
@@ -187,26 +202,32 @@
       color: var(--bise-bg);
     }
 
-    /* Tablet and smaller screens */
+    /* Tablet */
     @media (max-width: 1024px) {
       .home-container {
-        margin-top: 88px;
+        margin-top: 86px;
+      }
+
+      .sticky-top-wrapper {
+        width: calc(100% - 2.5rem);
       }
 
       .navigation-bar {
-        width: calc(100% - 2.5rem);
         padding: 0.75rem 1.25rem;
       }
     }
 
-    /* Mobile screens */
+    /* Mobile */
     @media (max-width: 768px) {
       body {
         padding: 16px;
       }
 
-      .navigation-bar {
+      .sticky-top-wrapper {
         width: calc(100% - 2rem);
+      }
+
+      .navigation-bar {
         padding: 0.65rem 1rem;
         border-radius: 16px;
       }
@@ -223,7 +244,7 @@
 
       .navbar-ul {
         width: 100%;
-        padding: 4px 0 0;
+        padding: 2px 0 0;
         justify-content: flex-start;
         flex-wrap: wrap;
         gap: 8px;
@@ -235,16 +256,16 @@
       }
 
       .home-container {
-        margin-top: 104px;
+        margin-top: 112px;
         gap: 14px;
       }
 
       .header {
-        padding: 24px 20px;
+        padding: 20px 16px;
       }
 
       .header p {
-        font-size: 1.25rem;
+        font-size: 1.15rem;
       }
 
       .welcome {
@@ -266,16 +287,19 @@
 
 <body>
 
-  <nav class="navigation-bar">
-    <div class="navigation-div">
-      <div class="website-name">Campus to Career</div>
-      <ul class="navbar-ul">
-        <li><a href="index.html" class="button">Home</a></li>
-        <li><a href="jobs.html" class="button">Jobs</a></li>
-        <li><a href="admissions.html" class="button">Admissions</a></li>
-      </ul>
-    </div>
-  </nav>
+  <header class="sticky-top-wrapper">
+    <nav class="navigation-bar">
+      <div class="navigation-div">
+        <div class="website-name">Campus to Career</div>
+        <ul class="navbar-ul">
+          <li><a href="index.html" class="button">Home</a></li>
+          <li><a href="jobs.html" class="button">Jobs</a></li>
+          <li><a href="admissions.html" class="button">Admissions</a></li>
+          <li><a href="scholarships.html" class="button">Scholarships</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
 
   <main class="home-container">
     <div class="header">
@@ -286,11 +310,11 @@
 
     <div class="welcome">
       Welcome to <strong>Campus to Career</strong>, your dedicated digital gateway connecting students, fresh graduates,
-      and seasoned professionals across Pakistan with timely academic and employment opportunities. Navigating the leap
+      and seasoned professionals across Pakistan with timely academic, scholarship, and employment opportunities. Navigating the leap
       from classroom to workplace can be overwhelming, which is why our platform is thoughtfully designed to simplify
       every stage of your transition from education to the workforce. Instead of spending hours sifting through scattered
       daily newspapers, fragmented government gazettes, and countless institutional portals, Campus to Career brings
-      together verified, up-to-date announcements on university admissions and career openings in one clean, intuitive,
+      together verified, up-to-date announcements on university admissions, scholarships, and career openings in one clean, intuitive,
       and accessible space. By organizing critical details—such as eligibility requirements, application procedures, and
       closing dates—into an easy-to-browse format, we help you stay ahead of important deadlines and focus on preparing
       strong applications for your future.
@@ -298,6 +322,7 @@
       <div class="quick-links">
         <a href="jobs.html" class="cta-btn">Browse Latest Jobs <span>&#8599;</span></a>
         <a href="admissions.html" class="cta-btn">Explore Admissions <span>&#8599;</span></a>
+        <a href="scholarships.html" class="cta-btn">Discover Scholarships <span>&#8599;</span></a>
       </div>
     </div>
   </main>
