@@ -1,103 +1,17 @@
 const jobsData = [
-  {
-    organization: "Liaqat University of Health Sciences Jomshoro",
-    title: "Software Developer software developerso software developer",
-    requirements: "BSCS / BSSE (16 Years Education) BSCS / BSSE (16 Years Education) BSCS / BSSE (16 Years Education) BSCS / BSSE (16 Years Education) BSCS / BSSE (16 Years Education)",
-    deadline: "December 18, 2026",
-    location: "Islamabad",
-    vacancies: "04",
-    experience: "2 Years",
-    ageLimit: "30 Years",
+/*  {
+    organization: "",
+    title: "",
+    requirements: "",
+    deadline: "",
+    location: "",
+    vacancies: "",
+    experience: "",
+    ageLimit: "",
     link: "#"
   },
-  {
-    organization: "Ministry of IT & Telecom",
-    title: "Software Developer",
-    requirements: "BSCS / BSSE (16 Years Education)",
-    deadline: "December 18, 2026",
-    location: "Islamabad",
-    vacancies: "04",
-    experience: "2 Years",
-    ageLimit: "30 Years",
-    link: "#"
-  },
-  {
-    organization: "Ministry of IT & Telecom",
-    title: "Software Developer",
-    requirements: "BSCS / BSSE (16 Years Education)",
-    deadline: "December 18, 2026",
-    location: "Islamabad",
-    vacancies: "04",
-    experience: "2 Years",
-    ageLimit: "30 Years",
-    link: "#"
-  },
-  {
-    organization: "Ministry of IT & Telecom",
-    title: "Software Developer",
-    requirements: "BSCS / BSSE (16 Years Education)",
-    deadline: "December 18, 2026",
-    location: "Islamabad",
-    vacancies: "04",
-    experience: "2 Years",
-    ageLimit: "30 Years",
-    link: "#"
-  },
-  {
-    organization: "Ministry of IT & Telecom",
-    title: "Software Developer",
-    requirements: "BSCS / BSSE (16 Years Education)",
-    deadline: "December 18, 2026",
-    location: "Islamabad",
-    vacancies: "04",
-    experience: "2 Years",
-    ageLimit: "30 Years",
-    link: "#"
-  },
-  {
-    organization: "Ministry of IT & Telecom",
-    title: "Software Developer",
-    requirements: "BSCS / BSSE (16 Years Education)",
-    deadline: "December 18, 2026",
-    location: "Islamabad",
-    vacancies: "04",
-    experience: "2 Years",
-    ageLimit: "30 Years",
-    link: "#"
-  },
-  {
-    organization: "Ministry of IT & Telecom",
-    title: ["Software Developer", "Software Developer", "Software Developer"],
-    requirements: "BSCS / BSSE (16 Years Education)",
-    deadline: "December 18, 2026",
-    location: "Islamabad",
-    vacancies: "04",
-    experience: "2 Years",
-    ageLimit: "30 Years",
-    link: "#"
-  },
-  {
-    organization: "Federal Public Service Commission",
-    title: "Assistant Director",
-    requirements: "Master's / BS (2nd Division)",
-    deadline: "December 24, 2026",
-    location: "All Pakistan",
-    vacancies: "12",
-    experience: "Nil",
-    ageLimit: "28 Years",
-    link: "#"
-  },
-  {
-    organization: "National Engineering Services",
-    title: "Civil Engineer",
-    requirements: "BSc Civil Engineering (PEC Registered)",
-    deadline: "January 05, 2027",
-    location: "Lahore, Islamabad",
-    vacancies: "06",
-    experience: "3 Years",
-    ageLimit: "35 Years",
-    link: "#"
-  }
+  */
+
 ];
 
 const container = document.getElementById("jobs-container");
