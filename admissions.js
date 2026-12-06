@@ -1,121 +1,19 @@
 const programsData = [
-  {
-    title: "University of Engineering & Technology (UET)",
-    subtitle: "Bs Computer Science, Bs Electrical Engineering, Bs Mechanical Engineering",
+/*  {
+    title: "",
+    subtitle: ",",
     metaLeft: "Last Date to Apply:",
-    metaRight: "December 20, 2026",
-    affiliatedHeading: "Affiliated Colleges:",
-    affiliatedColleges: ["UET Kala Shah Kakoo", "Gujranwala Campus", "UET Faisalabad Campus", "UET Taxila Campus", "UET Lahore Campus", "UET Sahiwal Campus"],
-    programHeading: "Offered Programs:",
-    programs: ["BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Software Engineering", "BS Artificial Intelligence", "BS Data Science"],
-    campuses: "Islamabad, Rawalpindi",
-    buttonText: "View Advertisement",
-    buttonLink: "#"
-  },
-  {
-    title: "Fall Admissions 2026",
-    subtitle: "National University of Sciences & Technology",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "December 20, 2026",
-    affiliatedHeading: "Affiliated Colleges:",
-    affiliatedColleges: ["College of E&ME", "Military College of Signals"],
-    programHeading: "Offered Programs:",
-    programs: ["BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Computer Science", "BS Software Engineering", "BS Artificial Intelligence", "BS Data Science"],
-    campuses: "Islamabad, Rawalpindi",
-    buttonText: "View Advertisement",
-    buttonLink: "#"
-  },
-  {
-    title: "Undergraduate Intake",
-    subtitle: "COMSATS University",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "December 28, 2026",
+    metaRight: "",
     affiliatedHeading: "",
-    affiliatedColleges: [],
-    programHeading: "Offered Programs:",
-    programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
-    campuses: "Islamabad, Lahore, Wah",
+    affiliatedColleges: ["", "", "", "", "", ""],
+    programHeading: "",
+    programs: ["", "", "", "", "", "", "", "", "", ""],
+    campuses: "",
     buttonText: "View Advertisement",
     buttonLink: "#"
   },
-  {
-    title: "Undergraduate Intake",
-    subtitle: "COMSATS University",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "December 28, 2026",
-    affiliatedHeading: "",
-    affiliatedColleges: [],
-    programHeading: "Offered Programs:",
-    programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
-    campuses: "Islamabad, Lahore, Wah",
-    buttonText: "View Advertisement",
-    buttonLink: "#"
-  },
-  {
-    title: "Undergraduate Intake",
-    subtitle: "COMSATS University",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "December 28, 2026",
-    affiliatedHeading: "",
-    affiliatedColleges: [],
-    programHeading: "Offered Programs:",
-    programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
-    campuses: "Islamabad, Lahore, Wah",
-    buttonText: "View Advertisement",
-    buttonLink: "#"
-  },
-  {
-    title: "Undergraduate Intake",
-    subtitle: "COMSATS University",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "December 28, 2026",
-    affiliatedHeading: "",
-    affiliatedColleges: [],
-    programHeading: "Offered Programs:",
-    programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
-    campuses: "Islamabad, Lahore, Wah",
-    buttonText: "View Advertisement",
-    buttonLink: "#"
-  },
-  {
-    title: "Undergraduate Intake",
-    subtitle: "COMSATS University",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "December 28, 2026",
-    affiliatedHeading: "",
-    affiliatedColleges: [],
-    programHeading: "Offered Programs:",
-    programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
-    campuses: "Islamabad, Lahore, Wah",
-    buttonText: "View Advertisement",
-    buttonLink: "#"
-  },
-  {
-    title: "Undergraduate Intake",
-    subtitle: "COMSATS University",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "December 28, 2026",
-    affiliatedHeading: "",
-    affiliatedColleges: [],
-    programHeading: "Offered Programs:",
-    programs: ["BS Computer Science", "BS Electrical Engineering", "BBA"],
-    campuses: "Islamabad, Lahore, Wah",
-    buttonText: "View Advertisement",
-    buttonLink: "#"
-  },
-  {
-    title: "Spring Admissions 2027",
-    subtitle: "FAST NUCES",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "January 10, 2027",
-    affiliatedHeading: "",
-    affiliatedColleges: [],
-    programHeading: "Offered Programs:",
-    programs: ["BS Cyber Security", "BS Computer Science", "BS FinTech"],
-    campuses: "Islamabad, Lahore, Karachi, Peshawar",
-    buttonText: "View Advertisement",
-    buttonLink: "#"
-  }
+  */
+
 ];
 
 const container = document.getElementById("cards-container");
