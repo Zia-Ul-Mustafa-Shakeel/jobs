@@ -1,21 +1,39 @@
 const scholarshipsData = [
-  {
-    title: "HEC Undergraduate Scholarship 2026",
-    subtitle: "Higher Education Commission (HEC)",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "December 22, 2026",
+    {
+    title: "",
+    subtitle: "",
+    metaLeft: "Last Date To Apply:",
+    metaRight: "",
     coverageHeading: "Scholarship Coverage:",
-    coverageItems: ["100% Tuition Fee Waiver", "Monthly Stipend (PKR 15,000)", "Annual Book & Hostel Allowance"],
-    benefitsHeading: "Eligibility Criteria:",
+    coverageItems: ["", "", ""],
+    benefitsHeading: "",
     benefits: [
-      "Minimum 60% marks in Intermediate / FSc / FA / ICS",
-      "Enrolled in an HEC-recognized public or private sector university",
-      "Monthly family income less than PKR 45,000",
-      "Pakistani / AJK national"
+      "",
+      "",
+      "",
+      ""
     ],
-    studyLevel: "Undergraduate (BS / BE / Pharm-D)",
+    studyLevel: "",
     buttonText: "Apply Now",
-    buttonLink: "#"
+    buttonLink: ""
+  },
+  {
+    title: "",
+    subtitle: "",
+    metaLeft: "Last Date To Apply:",
+    metaRight: "",
+    coverageHeading: "Scholarship Coverage:",
+    coverageItems: ["", "", ""],
+    benefitsHeading: "",
+    benefits: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    studyLevel: "",
+    buttonText: "Apply Now",
+    buttonLink: ""
   },
   {
     title: "PEEF Master's & Undergraduate Merit Grant",
