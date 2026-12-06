@@ -1,22 +1,5 @@
 const scholarshipsData = [
-    {
-    title: "",
-    subtitle: "",
-    metaLeft: "Last Date To Apply:",
-    metaRight: "",
-    coverageHeading: "Scholarship Coverage:",
-    coverageItems: ["", "", ""],
-    benefitsHeading: "",
-    benefits: [
-      "",
-      "",
-      "",
-      ""
-    ],
-    studyLevel: "",
-    buttonText: "Apply Now",
-    buttonLink: ""
-  },
+    /*
   {
     title: "",
     subtitle: "",
@@ -32,94 +15,10 @@ const scholarshipsData = [
       ""
     ],
     studyLevel: "",
-    buttonText: "Apply Now",
+    buttonText: "View Advertisement",
     buttonLink: ""
   },
-  {
-    title: "PEEF Master's & Undergraduate Merit Grant",
-    subtitle: "Punjab Educational Endowment Fund",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "December 30, 2026",
-    coverageHeading: "Scholarship Coverage:",
-    coverageItems: ["Full Tuition Reimbursement", "Monthly Living Stipend"],
-    benefitsHeading: "Eligibility Criteria:",
-    benefits: [
-      "Punjab domicile holder",
-      "At least 60% marks in Matric & Intermediate",
-      "Passed intermediate examination in 2025 or 2026"
-    ],
-    studyLevel: "Intermediate, Undergraduate & Master's",
-    buttonText: "Apply Now",
-    buttonLink: "#"
-  },
-  {
-    title: "NUST Need-Based Financial Aid",
-    subtitle: "National University of Sciences & Technology",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "December 25, 2026",
-    coverageHeading: "Scholarship Coverage:",
-    coverageItems: ["50% to 100% Tuition Fee Waiver", "On-Campus Hostel Subsidy"],
-    benefitsHeading: "Eligibility Criteria:",
-    benefits: [
-      "Selected on merit in NUST Entry Test (NET)",
-      "Demonstrated financial need verified by committee",
-      "Maintain minimum CGPA of 2.50 per semester"
-    ],
-    studyLevel: "Undergraduate & Postgraduate",
-    buttonText: "Apply Now",
-    buttonLink: "#"
-  },
-  {
-    title: "Prime Minister's Laptop & Tuition Scheme",
-    subtitle: "Prime Minister's Youth Programme",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "January 05, 2027",
-    coverageHeading: "",
-    coverageItems: [],
-    benefitsHeading: "Eligibility Criteria:",
-    benefits: [
-      "Enrolled in public sector HEIs across Pakistan",
-      "Minimum 70% marks in last annual examination",
-      "Valid CNIC / B-Form and university registration"
-    ],
-    studyLevel: "BS, MS / MPhil & PhD",
-    buttonText: "Apply Now",
-    buttonLink: "#"
-  },
-  {
-    title: "Ehsaas Undergraduate Scholarship Phase-IV",
-    subtitle: "BISP & Higher Education Commission",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "January 12, 2027",
-    coverageHeading: "Scholarship Coverage:",
-    coverageItems: ["Complete Tuition Fee", "PKR 4,000 Monthly Stipend"],
-    benefitsHeading: "Eligibility Criteria:",
-    benefits: [
-      "Newly admitted undergraduate students in public universities",
-      "50% quota reserved for female students",
-      "Not availing any other educational scholarship"
-    ],
-    studyLevel: "Undergraduate (4 & 5 Year Programs)",
-    buttonText: "Apply Now",
-    buttonLink: "#"
-  },
-  {
-    title: "Fulbright Master's & PhD Fellowship 2027",
-    subtitle: "United States Educational Foundation in Pakistan (USEFP)",
-    metaLeft: "Last Date to Apply:",
-    metaRight: "February 15, 2027",
-    coverageHeading: "Scholarship Coverage:",
-    coverageItems: ["Full Tuition & Airfare", "Living Stipend & Health Insurance", "Visa & Textbook Allowance"],
-    benefitsHeading: "Eligibility Criteria:",
-    benefits: [
-      "16 years of education for Master's; 18 years for PhD",
-      "Valid GRE General score report",
-      "Commitment to return and serve in Pakistan after degree completion"
-    ],
-    studyLevel: "Master's & PhD (USA)",
-    buttonText: "Apply Now",
-    buttonLink: "#"
-  }
+  */
 ];
 
 const container = document.getElementById("cards-container");
