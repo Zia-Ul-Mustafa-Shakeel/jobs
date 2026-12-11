@@ -1,0 +1,22 @@
+:root {
+  /* --- Primary Greens --- */
+  --dark-forest-green: #0B663A;   /* Active "Home" nav pill, section headings, "View all FAQs" button, Support banner, & main Footer background */
+  --emerald-tint-green: #2A7D52;  /* Support banner lifebuoy icon badge & subtle decorative circle overlay */
+  --soft-sage-green: #E7F2E8;     /* Left-side "Frequently Asked Questions" container card background */
+  --muted-sage-gray: #8DA899;     /* FAQ question numbers ("01", "02", "03", "05") */
+
+  /* --- Golds & Warm Accents --- */
+  --metallic-gold: #C49A45;       /* Header "Login" button, "New" badges, heading accent bars, footer top border, & floating chat button */
+  --warm-sand-gold: #EED58B;      /* Support banner "Visit the help desk" CTA button background */
+  --pale-champagne-gold: #E5D49B; /* Support banner eyebrow ("SCHOLARSHIP SUPPORT") & footer column headings ("QUICK LINKS", "FOLLOW US") */
+
+  /* --- Backgrounds & Surfaces --- */
+  --soft-cream-bg: #F7F8F3;       /* Main page body background */
+  --pure-white: #FFFFFF;          /* Top navbar, metric cards, FAQ accordion items, footer social icon circles, & "Visitors" badge */
+
+  /* --- Text & Neutral Grays --- */
+  --charcoal-slate: #1F2933;      /* Unselected top navigation links, bold table scores, & "Visit the help desk" button text */
+  --cool-neutral-gray: #5C6670;   /* Card subtitles, FAQ answer body copy, & table institution labels */
+  --light-border-gray: #E5E7EB;   /* Subtle borders around FAQ cards and table dividers */
+  --mint-white-text: #D9EDE2;     /* Secondary body text inside the dark green Support banner & Footer links */
+}
